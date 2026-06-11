@@ -1,4 +1,6 @@
-import { logInfo, logError } from "@vaibhav/logger";
+import { createLogger } from "@vaibhav/logger";
+
+const logger = createLogger({ serviceName: "auth" });
 
 export interface AuthConfig {
   apiKey: string;
@@ -16,7 +18,7 @@ let authConfig: AuthConfig | null = null;
 
 export function initAuth(config: AuthConfig): void {
   authConfig = config;
-  logInfo("Auth initialized", { baseUrl: config.baseUrl });
+  logger.info("Auth initialized", { baseUrl: config.baseUrl });
 }
 
 export function createSession(userId: string): AuthSession {
@@ -30,7 +32,7 @@ export function createSession(userId: string): AuthSession {
     expiresAt: Date.now() + (authConfig.tokenExpiryMs ?? 3600000),
   };
 
-  logInfo("Session created", { userId });
+  logger.info("Session created", { userId });
   return session;
 }
 
@@ -38,15 +40,13 @@ export function validateSession(session: AuthSession): boolean {
   try {
     const isValid = Date.now() < session.expiresAt;
     if (!isValid) {
-      logWarn("Session expired", { userId: session.userId });
+      logger.warn("Session expired", { userId: session.userId });
     }
     return isValid;
   } catch (error) {
-    logError("Session validation failed", error instanceof Error ? error : new Error(String(error)));
+    logger.error("Session validation failed", {
+      err: error instanceof Error ? error : new Error(String(error)),
+    });
     return false;
   }
-}
-
-function logWarn(message: string, context?: Record<string, unknown>): void {
-  logInfo(`[WARN] ${message}`, context);
 }

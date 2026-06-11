@@ -1,24 +1,25 @@
-export function logInfo(message: string, context?: Record<string, unknown>): void {
-  console.log(JSON.stringify({ level: "info", message, ...context }));
-}
+export { createLogger } from "./core/createLogger";
+export { initLogger, getLogger, isLoggerInitialized } from "./core/logger";
 
-export function logError(message: string, error?: Error, context?: Record<string, unknown>): void {
-  console.error(
-    JSON.stringify({
-      level: "error",
-      message,
-      error: error ? { name: error.name, message: error.message, stack: error.stack } : undefined,
-      ...context,
-    }),
-  );
-}
+export {
+  runWithContext,
+  getRequestId,
+  generateRequestId,
+  generateTraceId,
+  generateSpanId,
+  getTraceContext,
+} from "./context/requestContext";
 
-export function logWarn(message: string, context?: Record<string, unknown>): void {
-  console.warn(JSON.stringify({ level: "warn", message, ...context }));
-}
-
-export function logDebug(message: string, context?: Record<string, unknown>): void {
-  if (process.env.NODE_ENV !== "production") {
-    console.debug(JSON.stringify({ level: "debug", message, ...context }));
-  }
-}
+export type {
+  Logger,
+  LoggerConfig,
+  LoggerMetrics,
+  LogLevel,
+  LogContext,
+  TraceContext,
+  Environment,
+  TransportConfig,
+  DestinationConfig,
+  RateLimitConfig,
+  ThrottleConfig,
+} from "./types";

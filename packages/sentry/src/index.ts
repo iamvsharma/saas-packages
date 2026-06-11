@@ -1,4 +1,6 @@
-import { logInfo, logError } from "@vaibhav/logger";
+import { createLogger } from "@vaibhav/logger";
+
+const logger = createLogger({ serviceName: "sentry" });
 
 export interface SentryConfig {
   dsn: string;
@@ -13,7 +15,7 @@ let sentryInitialized = false;
 export function initSentry(config: SentryConfig): void {
   sentryConfig = config;
   sentryInitialized = true;
-  logInfo("Sentry initialized", {
+  logger.info("Sentry initialized", {
     environment: config.environment ?? "production",
     sampleRate: config.sampleRate ?? 1.0,
   });
@@ -21,11 +23,12 @@ export function initSentry(config: SentryConfig): void {
 
 export function captureException(error: Error, context?: Record<string, unknown>): void {
   if (!sentryInitialized) {
-    logWarn("Sentry not initialized, skipping exception capture");
+    logger.warn("Sentry not initialized, skipping exception capture");
     return;
   }
 
-  logError("Exception captured", error, {
+  logger.error("Exception captured", {
+    err: error,
     sentry: true,
     dsn: sentryConfig?.dsn,
     ...context,
@@ -37,7 +40,7 @@ export function captureMessage(message: string, level?: "info" | "warning" | "er
     return;
   }
 
-  logInfo(`[Sentry:${level ?? "info"}] ${message}`, {
+  logger.info(`[Sentry:${level ?? "info"}] ${message}`, {
     sentry: true,
     dsn: sentryConfig?.dsn,
   });
@@ -45,8 +48,4 @@ export function captureMessage(message: string, level?: "info" | "warning" | "er
 
 export function isSentryInitialized(): boolean {
   return sentryInitialized;
-}
-
-function logWarn(message: string, context?: Record<string, unknown>): void {
-  logInfo(`[WARN] ${message}`, context);
 }

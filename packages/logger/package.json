@@ -1,6 +1,6 @@
 {
   "name": "@vaibhav/logger",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": false,
   "license": "MIT",
   "main": "./dist/index.js",
@@ -13,16 +13,26 @@
       "require": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "clean": "rm -rf dist"
   },
+  "dependencies": {
+    "pino": "^9.0.0",
+    "pino-pretty": "^13.0.0"
+  },
   "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@vaibhav/config": "workspace:*",
     "tsup": "^8.0.0",
     "typescript": "^5.4.0",
-    "@vaibhav/config": "workspace:*"
+    "vitest": "^3.2.6"
   },
   "publishConfig": {
     "access": "public"

@@ -1,4 +1,6 @@
-import { logInfo, logError } from "@vaibhav/logger";
+import { createLogger } from "@vaibhav/logger";
+
+const logger = createLogger({ serviceName: "payment" });
 
 export interface PaymentConfig {
   provider: "stripe" | "razorpay" | "paypal";
@@ -25,7 +27,7 @@ let paymentConfig: PaymentConfig | null = null;
 
 export function initPayment(config: PaymentConfig): void {
   paymentConfig = config;
-  logInfo("Payment provider initialized", { provider: config.provider });
+  logger.info("Payment provider initialized", { provider: config.provider });
 }
 
 export async function createPayment(params: CreatePaymentParams): Promise<PaymentIntent> {
@@ -43,7 +45,7 @@ export async function createPayment(params: CreatePaymentParams): Promise<Paymen
     provider: paymentConfig.provider,
   };
 
-  logInfo("Payment created", {
+  logger.info("Payment created", {
     paymentId,
     amount: params.amount,
     currency: intent.currency,
@@ -67,10 +69,13 @@ export async function processPayment(paymentId: string): Promise<PaymentIntent> 
       provider: paymentConfig.provider,
     };
 
-    logInfo("Payment processed", { paymentId, status: "succeeded" });
+    logger.info("Payment processed", { paymentId, status: "succeeded" });
     return result;
   } catch (error) {
-    logError("Payment processing failed", error instanceof Error ? error : new Error(String(error)), { paymentId });
+    logger.error("Payment processing failed", {
+      err: error instanceof Error ? error : new Error(String(error)),
+      paymentId,
+    });
     throw error;
   }
 }
@@ -79,5 +84,5 @@ export function refundPayment(paymentId: string): void {
   if (!paymentConfig) {
     throw new Error("Payment not initialized. Call initPayment() first.");
   }
-  logInfo("Payment refunded", { paymentId, provider: paymentConfig.provider });
+  logger.info("Payment refunded", { paymentId, provider: paymentConfig.provider });
 }

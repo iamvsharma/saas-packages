@@ -1,51 +1,36 @@
-"use client";
+import { createLogger } from "@vaibhav/logger";
 
-import { useEffect } from "react";
-import { initAuth, createSession, validateSession } from "@vaibhav/auth";
-import { logInfo, logError } from "@vaibhav/logger";
-import { initSentry, captureException } from "@vaibhav/sentry";
-import { initPayment, createPayment } from "@vaibhav/payment";
+const logger = createLogger({ serviceName: "web", level: "debug" });
+
+logger.info("Web app server component rendered");
 
 export default function Home() {
-  useEffect(() => {
-    try {
-      initAuth({
-        apiKey: process.env.NEXT_PUBLIC_AUTH_API_KEY ?? "dev-key",
-        baseUrl: "https://api.example.com",
-      });
-
-      initSentry({
-        dsn: process.env.NEXT_PUBLIC_SENTRY_DSN ?? "https://example@sentry.io/0",
-        environment: "development",
-      });
-
-      initPayment({
-        provider: "stripe",
-        apiKey: process.env.NEXT_PUBLIC_PAYMENT_API_KEY ?? "dev-key",
-      });
-
-      const session = createSession("user-123");
-      logInfo("Session created in web app", { sessionId: session.userId });
-
-      const isValid = validateSession(session);
-      if (!isValid) {
-        logError("Invalid session", new Error("Session validation failed"));
-      }
-
-      createPayment({
-        amount: 2999,
-        currency: "USD",
-        description: "Premium Plan - Monthly",
-      });
-    } catch (error) {
-      captureException(error instanceof Error ? error : new Error(String(error)));
-    }
-  }, []);
-
   return (
     <main>
       <h1>SaaS Packages Monorepo</h1>
-      <p>All packages initialized successfully. Check the console for logs.</p>
+      <p>
+        Built with Turborepo + pnpm. Logger powered by Pino.
+        <br />
+        Check server logs for structured JSON output.
+      </p>
+      <pre
+        style={{
+          background: "#f5f5f5",
+          padding: "1rem",
+          borderRadius: "4px",
+          fontSize: "0.8rem",
+          marginTop: "1rem",
+        }}
+      >
+        {`// Each log entry includes:
+{
+  "level": "info",
+  "time": "2025-01-01T00:00:00.000Z",
+  "service": "web",
+  "environment": "development",
+  "msg": "Web app server component rendered"
+}`}
+      </pre>
     </main>
   );
 }
