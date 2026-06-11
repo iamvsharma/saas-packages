@@ -21,6 +21,7 @@
     "dev": "tsup --watch",
     "test": "vitest run",
     "test:watch": "vitest",
+    "bench": "npx tsx bench/index.ts",
     "clean": "rm -rf dist"
   },
   "dependencies": {

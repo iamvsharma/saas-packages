@@ -14,6 +14,7 @@ const throughput: ScenarioModule = {
       serviceName: "bench-throughput",
       level: "info",
       environment: "production",
+      destination: { path: "/dev/null", sync: false },
     };
 
     if (config.sampleRate >= 0) loggerConfig.sampleRate = config.sampleRate;

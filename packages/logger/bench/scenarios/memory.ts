@@ -12,6 +12,7 @@ const memory: ScenarioModule = {
       serviceName: "bench-memory",
       level: "info",
       environment: "production",
+      destination: { path: "/dev/null", sync: false },
     };
 
     if (config.rateLimitTokens > 0) {

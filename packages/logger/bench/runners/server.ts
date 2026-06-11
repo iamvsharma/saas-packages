@@ -1,6 +1,7 @@
 import http from "http";
 import type { ScenarioModule, ScenarioResult } from "../types";
-import { createLogger, initLogger } from "../../src/core/createLogger";
+import { createLogger } from "../../src/core/createLogger";
+import { initLogger } from "../../src/core/logger";
 import { runWithContext } from "../../src/context/requestContext";
 import type { LoggerConfig } from "../../src/types";
 

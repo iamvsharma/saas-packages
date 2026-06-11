@@ -14,6 +14,7 @@ const concurrent: ScenarioModule = {
       serviceName: "bench-concurrent",
       level: "info",
       environment: "production",
+      destination: { path: "/dev/null", sync: false },
     };
 
     if (config.sampleRate >= 0) loggerConfig.sampleRate = config.sampleRate;
