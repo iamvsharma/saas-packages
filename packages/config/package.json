@@ -1,0 +1,15 @@
+{
+  "name": "@vaibhav/config",
+  "version": "0.0.1",
+  "private": false,
+  "license": "MIT",
+  "files": ["tsconfig.base.json"],
+  "scripts": {
+    "build": "echo 'Config package - nothing to build'",
+    "dev": "echo 'Config package - nothing to dev'",
+    "clean": "echo 'Config package - nothing to clean'"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
