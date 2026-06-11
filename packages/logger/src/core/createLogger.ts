@@ -1,12 +1,12 @@
 import pino from "pino";
 import { Writable } from "stream";
-import type { LoggerConfig, Logger, LogContext, Environment } from "../types";
-import { serializers } from "../utils/serializers";
-import { mergeContext } from "../context/requestContext";
-import { RateLimiter } from "../utils/rateLimiter";
-import { MetricsCollector } from "../utils/metrics";
-import { ThrottleManager } from "../utils/throttle";
-import { buildTransport, HttpBatchStream } from "../transports";
+import type { LoggerConfig, Logger, LogContext, Environment } from "@logger-types/index";
+import { serializers } from "@utils/serializers";
+import { mergeContext } from "@context/requestContext";
+import { RateLimiter } from "@utils/rateLimiter";
+import { MetricsCollector } from "@utils/metrics";
+import { ThrottleManager } from "@utils/throttle";
+import { buildTransport, HttpBatchStream } from "@transports/index";
 
 type PinoInstance = pino.Logger;
 type LogLevel = "trace" | "debug" | "info" | "warn" | "error" | "fatal";

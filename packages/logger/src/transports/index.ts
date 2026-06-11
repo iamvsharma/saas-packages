@@ -1,5 +1,5 @@
 import { Writable } from "stream";
-import type { TransportConfig, Environment } from "../types";
+import type { TransportConfig, Environment } from "@logger-types/index";
 
 export interface HttpBatchTransportOptions {
   url: string;

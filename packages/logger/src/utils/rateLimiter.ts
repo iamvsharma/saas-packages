@@ -1,4 +1,4 @@
-import type { LogLevel, RateLimitConfig } from "../types";
+import type { LogLevel, RateLimitConfig } from "@logger-types/index";
 
 interface LevelBucket {
   tokens: number;

@@ -2,7 +2,32 @@
   "extends": "@vaibhav/config/tsconfig.base.json",
   "compilerOptions": {
     "outDir": "./dist",
-    "rootDir": "./src"
+    "rootDir": "./src",
+    "paths": {
+      "@context/*": [
+        "./src/context/*"
+      ],
+      "@logger/*": [
+        "./src/*"
+      ],
+      "@utils/*": [
+        "./src/utils/*"
+      ],
+      "@core/*": [
+        "./src/core/*"
+      ],
+      "@transports/*": [
+        "./src/transports/*"
+      ],
+      "@config/*": [
+        "./src/config/*"
+      ],
+      "@logger-types/*": [
+        "./src/types/*"
+      ]
+    }
   },
-  "include": ["src"]
+  "include": [
+    "src"
+  ]
 }

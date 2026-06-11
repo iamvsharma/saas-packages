@@ -1,5 +1,5 @@
-export { createLogger } from "./core/createLogger";
-export { initLogger, getLogger, isLoggerInitialized } from "./core/logger";
+export { createLogger } from "@core/createLogger";
+export { initLogger, getLogger, isLoggerInitialized } from "@core/logger";
 
 export {
   runWithContext,

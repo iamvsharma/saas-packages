@@ -1,5 +1,5 @@
-import type { Logger, LoggerConfig, LoggerMetrics } from "../types";
-import { createLogger } from "./createLogger";
+import type { Logger, LoggerConfig, LoggerMetrics } from "@logger-types/index";
+import { createLogger } from "@core/createLogger";
 
 let defaultLogger: Logger | null = null;
 let initialized = false;

@@ -1,4 +1,4 @@
-import type { ThrottleConfig } from "../types";
+import type { ThrottleConfig } from "@logger-types/index";
 
 interface DedupEntry {
   count: number;

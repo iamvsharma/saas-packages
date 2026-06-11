@@ -1,4 +1,4 @@
-import type { LoggerMetrics } from "../types";
+import type { LoggerMetrics } from "@logger-types/index";
 
 export class MetricsCollector {
   private written = 0;

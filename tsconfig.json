@@ -1,3 +1,9 @@
 {
-  "compilerOptions": {}
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@vaibhav/*": ["packages/*/src"],
+      "@vaibhav/*/*": ["packages/*/src/*"]
+    }
+  }
 }
